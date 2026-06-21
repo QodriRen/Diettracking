@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Log Recomp</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Log Recomp">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#15140F">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+  :root{
+    --ink:#15140F;
+    --ink-soft:#262420;
+    --ink-line:#3a372f;
+    --paper:#F4F2EA;
+    --paper-dim:#E7E4D8;
+    --paper-line:#cfccbe;
+    --red:#E14B33;
+    --green:#4C7A52;
+    --mustard:#C8911F;
+    --blue:#3E7390;
+    --radius:20px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:var(--ink); color:var(--paper); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    padding-top:env(safe-area-inset-top);
+  }
+  #app{display:flex; flex-direction:column; min-height:100%;}
+  .topbar{
+    padding:18px 20px 12px; display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:1px solid var(--ink-line);
+  }
+  .topbar h1{font-size:17px; margin:0; font-weight:800; letter-spacing:.2px;}
+  .topbar .eyebrow{font-family:var(--mono); font-size:11px; color:#9b9888; letter-spacing:.08em; text-transform:uppercase;}
+  main{flex:1; padding:16px 16px calc(96px + env(safe-area-inset-bottom)); max-width:560px; margin:0 auto; width:100%;}
+
+  /* ---------- clipboard card ---------- */
+  .sheet{
+    position:relative; background:var(--paper); color:var(--ink); border-radius:var(--radius);
+    padding:22px 18px 18px; margin:0 0 16px; box-shadow:0 6px 18px rgba(0,0,0,.28);
+  }
+  .sheet::before{
+    content:''; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    width:52px; height:16px; background:var(--ink-soft); border-radius:5px;
+    box-shadow:0 1px 0 rgba(0,0,0,.4);
+  }
+  .sheet h2{font-size:13px; margin:0 0 14px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; display:flex; align-items:center; justify-content:space-between;}
+  .sheet h2 small{font-family:var(--mono); font-weight:500; text-transform:none; letter-spacing:0; color:#6b6858; font-size:11px;}
+
+  /* ---------- stamp (signature element) ---------- */
+  .stamp{
+    transform:rotate(-1.2deg); padding-bottom:10px;
+  }
+  .stamp .label{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#6b6858;}
+  .stamp .figure{display:flex; align-items:baseline; gap:8px; margin:2px 0 10px;}
+  .stamp .figure .num{font-family:var(--mono); font-weight:800; font-size:46px; line-height:1; color:var(--red);}
+  .stamp .figure .of{font-family:var(--mono); font-size:16px; color:#6b6858;}
+  .rule{height:3px; background:var(--ink); margin:6px 0 14px;}
+  .rule.thin{height:1px; background:var(--paper-line); margin:10px 0;}
+
+  .bar-row{margin:10px 0;}
+  .bar-row .bar-label{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11.5px; margin-bottom:5px; color:#4a4838;}
+  .bar-row .bar-label b{color:var(--ink); font-weight:700;}
+  .bar-track{height:8px; background:var(--paper-dim); border-radius:5px; overflow:hidden; border:1px solid var(--paper-line);}
+  .bar-fill{height:100%; border-radius:5px;}
+
+  /* ---------- meal / list items ---------- */
+  .meal-head{display:flex; align-items:center; justify-content:space-between; margin:18px 0 8px;}
+  .meal-head .mh-left{display:flex; align-items:baseline; gap:8px;}
+  .meal-head .mh-name{font-weight:800; font-size:14.5px;}
+  .meal-head .mh-time{font-family:var(--mono); font-size:11px; color:#6b6858;}
+  .item-row{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--paper-line);}
+  .item-row:last-child{border-bottom:none;}
+  .item-row .it-name{flex:1; font-size:13.5px;}
+  .item-row .it-macro{font-family:var(--mono); font-size:11px; color:#6b6858; white-space:nowrap;}
+  .add-btn{width:30px; height:30px; border-radius:50%; border:1.5px solid var(--ink); background:transparent; color:var(--ink); font-size:17px; line-height:1; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700;}
+  .add-btn:active{background:var(--ink); color:var(--paper);}
+  .logged-row{display:flex; align-items:center; gap:10px; padding:8px 10px; background:var(--paper-dim); border-radius:10px; margin-top:6px;}
+  .logged-row .lg-name{flex:1; font-size:13px; font-weight:600;}
+  .logged-row .lg-macro{font-family:var(--mono); font-size:11px; color:#6b6858;}
+  .rm-btn{width:24px; height:24px; border-radius:50%; border:none; background:transparent; color:var(--red); font-size:16px; font-weight:800;}
+
+  .ghost-btn{
+    width:100%; padding:11px; border-radius:12px; border:1.5px dashed var(--ink-line, #9b9888);
+    border-color:#b6b3a3; background:transparent; color:var(--ink); font-family:var(--sans);
+    font-weight:700; font-size:12.5px; margin-top:8px;
+  }
+  .ghost-btn:disabled{opacity:.35;}
+  .ghost-btn:active{background:var(--paper-dim);}
+
+  .pill-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;}
+  .pill-btn{
+    flex:1; min-width:104px; padding:12px 8px; border-radius:14px; border:none;
+    background:var(--ink); color:var(--paper); font-family:var(--sans); font-weight:700; font-size:12.5px;
+  }
+  .pill-btn:active{opacity:.8;}
+  .pill-btn.secondary{background:var(--paper-dim); color:var(--ink); border:1px solid var(--paper-line);}
+
+  .chip{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; background:var(--paper-dim); border:1px solid var(--paper-line); padding:4px 9px; border-radius:999px; color:#4a4838;}
+
+  /* ---------- habits ---------- */
+  .habit-row{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--paper-line);}
+  .habit-row:last-child{border-bottom:none;}
+  .check{width:24px; height:24px; border-radius:7px; border:2px solid var(--ink); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900;}
+  .check.on{background:var(--green); border-color:var(--green); color:var(--paper);}
+  .habit-row .h-label{flex:1; font-size:13.5px;}
+  .habit-row .h-hint{font-family:var(--mono); font-size:10.5px; color:#6b6858;}
+
+  .weight-input-row{display:flex; align-items:center; gap:10px; margin-top:6px;}
+  .weight-input-row input{
+    flex:1; font-family:var(--mono); font-size:15px; padding:10px 12px; border-radius:10px;
+    border:1px solid var(--paper-line); background:var(--paper-dim); color:var(--ink);
+  }
+
+  /* ---------- date nav ---------- */
+  .date-nav{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .date-nav button{background:var(--ink-soft); color:var(--paper); border:none; width:38px; height:38px; border-radius:50%; font-size:16px;}
+  .date-nav button:disabled{opacity:.3;}
+  .date-nav .dn-label{text-align:center;}
+  .date-nav .dn-day{font-weight:800; font-size:14.5px;}
+  .date-nav .dn-sub{font-family:var(--mono); font-size:10.5px; color:#9b9888;}
+
+  /* ---------- history ---------- */
+  .hist-row{padding:13px 14px; border-bottom:1px solid var(--paper-line); cursor:pointer;}
+  .hist-row:last-child{border-bottom:none;}
+  .hist-top{display:flex; justify-content:space-between; align-items:baseline;}
+  .hist-date{font-weight:800; font-size:13.5px;}
+  .hist-stats{display:flex; gap:12px; margin-top:6px; flex-wrap:wrap;}
+  .hist-stat{font-family:var(--mono); font-size:11px; color:#4a4838;}
+  .hist-stat b{color:var(--ink);}
+  .hist-detail{margin-top:10px; padding-top:10px; border-top:1px dashed var(--paper-line); font-size:12.5px;}
+  .hist-detail .hd-line{display:flex; justify-content:space-between; padding:3px 0; font-family:var(--mono); font-size:11.5px;}
+  .empty-state{text-align:center; padding:34px 16px; color:#6b6858; font-size:13px; line-height:1.6;}
+
+  /* ---------- report ---------- */
+  .seg{display:flex; background:var(--paper-dim); border-radius:12px; padding:3px; margin-bottom:16px; border:1px solid var(--paper-line);}
+  .seg button{flex:1; border:none; background:transparent; padding:9px; border-radius:9px; font-weight:700; font-size:12.5px; color:#6b6858; font-family:var(--sans);}
+  .seg button.active{background:var(--ink); color:var(--paper);}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px;}
+  .stat-card{background:var(--paper-dim); border:1px solid var(--paper-line); border-radius:14px; padding:12px 13px;}
+  .stat-card .sc-label{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:#6b6858; margin-bottom:5px;}
+  .stat-card .sc-val{font-family:var(--mono); font-weight:800; font-size:19px;}
+  .stat-card .sc-val span{font-size:11px; font-weight:500; color:#6b6858;}
+  .insight{display:flex; gap:10px; padding:11px 0; border-bottom:1px solid var(--paper-line); align-items:flex-start;}
+  .insight:last-child{border-bottom:none;}
+  .insight .ic{width:7px; height:7px; border-radius:50%; margin-top:6px; flex-shrink:0;}
+  .insight p{margin:0; font-size:12.8px; line-height:1.5;}
+  .chart-wrap{overflow-x:auto; margin:4px -4px 0;}
+
+  /* ---------- profile / forms ---------- */
+  .field{margin-bottom:13px;}
+  .field label{display:block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:#6b6858; margin-bottom:5px;}
+  .field input, .field select, .field textarea{
+    width:100%; font-family:var(--sans); font-size:14.5px; padding:11px 12px; border-radius:10px;
+    border:1px solid var(--paper-line); background:var(--paper-dim); color:var(--ink);
+  }
+  .field-row{display:flex; gap:10px;}
+  .field-row .field{flex:1;}
+  .save-btn{width:100%; padding:13px; border-radius:12px; border:none; background:var(--ink); color:var(--paper); font-weight:800; font-size:13.5px; margin-top:6px;}
+  .save-btn:active{opacity:.85;}
+  .tmpl-item{display:flex; gap:6px; align-items:center; padding:6px 0;}
+  .tmpl-item input{font-family:var(--mono); font-size:12px; padding:8px; border-radius:8px; border:1px solid var(--paper-line); background:var(--paper-dim); color:var(--ink);}
+  .tmpl-item input.tname{flex:2;}
+  .tmpl-item input.tnum{flex:1; min-width:0;}
+  .tmpl-del{color:var(--red); background:none; border:none; font-size:16px; font-weight:800; flex-shrink:0;}
+  .danger-btn{width:100%; padding:12px; border-radius:12px; border:1.5px solid var(--red); background:transparent; color:var(--red); font-weight:800; font-size:12.5px; margin-top:8px;}
+  .small-link{display:block; text-align:center; font-family:var(--mono); font-size:11px; color:#6b6858; margin-top:10px;}
+  .toast{
+    position:fixed; bottom:calc(96px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+    background:var(--ink); color:var(--paper); padding:10px 18px; border-radius:999px; font-size:12.5px;
+    font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:60;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(-6px);}
+
+  /* ---------- tabbar ---------- */
+  .tabbar{
+    position:fixed; bottom:0; left:0; right:0; display:flex; background:rgba(21,20,15,.94);
+    backdrop-filter:blur(10px); border-top:1px solid var(--ink-line);
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:50;
+  }
+  .tabbar button{
+    flex:1; background:none; border:none; color:#8b8878; font-family:var(--sans); font-size:10.5px;
+    font-weight:700; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 2px;
+  }
+  .tabbar button .ic{font-size:18px;}
+  .tabbar button.active{color:var(--paper);}
+  .tabbar button.active .ic{color:var(--red);}
+
+  /* ---------- modal ---------- */
+  .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:80; display:flex; align-items:flex-end;}
+  .modal-card{
+    width:100%; background:var(--paper); color:var(--ink); border-radius:20px 20px 0 0;
+    padding:18px 18px calc(20px + env(safe-area-inset-bottom)); max-height:85vh; overflow-y:auto;
+  }
+  .modal-card h3{margin:0 0 14px; font-size:15px; font-weight:800;}
+  .modal-actions{display:flex; gap:10px; margin-top:6px;}
+  .modal-actions button{flex:1; padding:12px; border-radius:11px; border:none; font-weight:800; font-size:13px;}
+  .modal-actions .cancel{background:var(--paper-dim); color:var(--ink); border:1px solid var(--paper-line);}
+  .modal-actions .confirm{background:var(--ink); color:var(--paper);}
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div>
+      <h1 id="topTitle">Hari Ini</h1>
+      <div class="eyebrow" id="topSub">Body Recomposition Log</div>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="today"><span class="ic">&#9745;</span>Hari Ini</button>
+    <button data-tab="history"><span class="ic">&#128197;</span>Riwayat</button>
+    <button data-tab="report"><span class="ic">&#128202;</span>Laporan</button>
+    <button data-tab="profile"><span class="ic">&#9881;</span>Profil</button>
+  </nav>
+</div>
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="restoreFile" accept="application/json" style="display:none;">
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== CONSTANTS ===================== */
+var DAY_NAMES = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var MONTH_NAMES = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+var HABIT_DEFS = [
+  {id:'protein', label:'Protein target tercapai'},
+  {id:'exercise', label:'Latihan / kardio sesuai jadwal'},
+  {id:'vitd', label:'Vit D3 + K2 diminum'},
+  {id:'sleep', label:'Tidur 7\u20138 jam'},
+  {id:'water', label:'Minum air cukup (~2,5\u20133 L)'}
+];
+var STORAGE_KEY = 'dt_state_v1';
+
+function defaultTemplates(){
+  return [
+    {id:'m1', name:'Makan 1', time:'12:00', items:[
+      {name:'Nasi 200 g', kcal:260, protein:5, carb:56, fat:0.5},
+      {name:'Dada ayam ~120 g', kcal:200, protein:30, carb:0, fat:8},
+      {name:'Telur 1 (dadar/rebus)', kcal:90, protein:7, carb:1, fat:6},
+      {name:'Ikan tongkol \u00bd (~40 g)', kcal:55, protein:9, carb:0, fat:2},
+      {name:'Tempe orek', kcal:90, protein:6, carb:7, fat:4},
+      {name:'Sayur tumis (porsi banyak)', kcal:70, protein:3, carb:6, fat:4}
+    ]},
+    {id:'snack', name:'Snack (Pre-Workout)', time:'15:00', items:[
+      {name:'Ubi cilembu 200 g', kcal:200, protein:3, carb:47, fat:0},
+      {name:'Telur rebus 3 utuh + 4 putih', kcal:278, protein:35, carb:1, fat:15},
+      {name:'Pisang 1 buah', kcal:100, protein:1, carb:27, fat:0}
+    ]},
+    {id:'dinner', name:'Makan Malam (Post-Workout)', time:'19:00', items:[
+      {name:'Dada ayam bakar ~150 g', kcal:250, protein:46, carb:0, fat:6},
+      {name:'Tempe 2 potong kecil', kcal:100, protein:9, carb:8, fat:6},
+      {name:'Sayur', kcal:70, protein:3, carb:6, fat:4}
+    ]},
+    {id:'prebed', name:'Pre-Bed (Opsional)', time:'22:00', items:[
+      {name:'Susu rendah lemak 1 gelas', kcal:120, protein:8, carb:12, fat:2.5}
+    ]}
+  ];
+}
+function defaultProfile(){
+  return {
+    height:173, startWeight:85.5, targetKcal:2100, targetProtein:165, targetCarb:170, targetFat:58,
+    weeklyTarget:{strength:5, cardio:1}
+  };
+}
+
+/* ===================== STORE ===================== */
+var Store = {
+  state:null,
+  load:function(){
+    var raw = null;
+    try{ raw = localStorage.getItem(STORAGE_KEY); }catch(e){}
+    if(raw){
+      try{
+        var parsed = JSON.parse(raw);
+        if(!parsed.profile) parsed.profile = defaultProfile();
+        if(!parsed.templates) parsed.templates = defaultTemplates();
+        if(!parsed.logs) parsed.logs = {};
+        this.state = parsed;
+        return;
+      }catch(e){}
+    }
+    this.state = {profile:defaultProfile(), templates:defaultTemplates(), logs:{}};
+    this.save();
+  },
+  save:function(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); }catch(e){
+      showToast('Gagal menyimpan data (storage penuh?)');
+    }
+  },
+  getLog:function(key){
+    if(!this.state.logs[key]){
+      this.state.logs[key] = {foods:[], workouts:[], habits:{}, weight:null};
+    }
+    return this.state.logs[key];
+  }
+};
+
+/* ===================== UTIL ===================== */
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function dateKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseKey(k){ var p=k.split('-'); return new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2])); }
+function addDays(d,n){ var nd=new Date(d); nd.setDate(nd.getDate()+n); return nd; }
+function isFuture(d){ var t=new Date(); t.setHours(0,0,0,0); var dd=new Date(d); dd.setHours(0,0,0,0); return dd.getTime()>t.getTime(); }
+function fmtLong(d){ return DAY_NAMES[d.getDay()]+', '+d.getDate()+' '+MONTH_NAMES[d.getMonth()]+' '+d.getFullYear(); }
+function fmtShort(d){ return d.getDate()+' '+MONTH_NAMES[d.getMonth()]; }
+function r1(n){ return Math.round(n*10)/10; }
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+function computeTotals(foods){
+  var t = {kcal:0,protein:0,carb:0,fat:0};
+  (foods||[]).forEach(function(f){
+    t.kcal += Number(f.kcal)||0;
+    t.protein += Number(f.protein)||0;
+    t.carb += Number(f.carb)||0;
+    t.fat += Number(f.fat)||0;
+  });
+  return t;
+}
+
+var toastTimer=null;
+function showToast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+}
+
+/* ===================== APP STATE ===================== */
+var currentTab = 'today';
+var currentDate = new Date();
+var historyExpanded = {};
+var reportRange = 7;
+
+/* ===================== MODAL ===================== */
+function openModal(html, onMount){
+  var root = document.getElementById('modal-root');
+  root.innerHTML = '<div class="modal-backdrop" id="mbackdrop"><div class="modal-card">'+html+'</div></div>';
+  document.getElementById('mbackdrop').addEventListener('click', function(e){
+    if(e.target.id==='mbackdrop') closeModal();
+  });
+  if(onMount) onMount(root);
+}
+function closeModal(){
+  document.getElementById('modal-root').innerHTML='';
+}
+
+function openCustomFoodModal(mealId, mealName){
+  var opts = Store.state.templates.map(function(m){
+    return '<option value="'+m.id+'"'+(m.id===mealId?' selected':'')+'>'+esc(m.name)+'</option>';
+  }).join('');
+  var html =
+    '<h3>Tambah Makanan</h3>'+
+    '<div class="field"><label>Termasuk waktu makan</label><select id="cfMeal">'+opts+'</select></div>'+
+    '<div class="field"><label>Nama makanan</label><input id="cfName" type="text" placeholder="cth. Sambal + lalapan"></div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label>Kalori (kkal)</label><input id="cfKcal" type="number" inputmode="decimal" placeholder="0"></div>'+
+      '<div class="field"><label>Protein (g)</label><input id="cfProtein" type="number" inputmode="decimal" placeholder="0"></div>'+
+    '</div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label>Karbo (g)</label><input id="cfCarb" type="number" inputmode="decimal" placeholder="0"></div>'+
+      '<div class="field"><label>Lemak (g)</label><input id="cfFat" type="number" inputmode="decimal" placeholder="0"></div>'+
+    '</div>'+
+    '<div class="modal-actions"><button class="cancel" id="cfCancel">Batal</button><button class="confirm" id="cfSave">Simpan</button></div>';
+  openModal(html, function(root){
+    document.getElementById('cfCancel').onclick = closeModal;
+    document.getElementById('cfName').focus();
+    document.getElementById('cfSave').onclick = function(){
+      var name = document.getElementById('cfName').value.trim();
+      if(!name){ showToast('Nama makanan belum diisi'); return; }
+      var entry = {
+        id: uid(),
+        meal: document.getElementById('cfMeal').value,
+        name: name,
+        kcal: Number(document.getElementById('cfKcal').value)||0,
+        protein: Number(document.getElementById('cfProtein').value)||0,
+        carb: Number(document.getElementById('cfCarb').value)||0,
+        fat: Number(document.getElementById('cfFat').value)||0,
+        time: pad(new Date().getHours())+':'+pad(new Date().getMinutes())
+      };
+      var log = Store.getLog(dateKey(currentDate));
+      log.foods.push(entry);
+      Store.save();
+      closeModal();
+      showToast('Makanan ditambahkan');
+      render();
+    };
+  });
+}
+
+function openWorkoutModal(presetType){
+  var types = ['Latihan Beban','Kardio','Lainnya'];
+  var optHtml = types.map(function(t){ return '<option value="'+t+'"'+(t===presetType?' selected':'')+'>'+t+'</option>'; }).join('');
+  var html =
+    '<h3>Catat Latihan</h3>'+
+    '<div class="field"><label>Jenis</label><select id="wkType">'+optHtml+'</select></div>'+
+    '<div class="field"><label>Durasi (menit, opsional)</label><input id="wkDur" type="number" inputmode="numeric" placeholder="cth. 60"></div>'+
+    '<div class="field"><label>Catatan (opsional)</label><input id="wkNote" type="text" placeholder="cth. push day, atau lari 5K"></div>'+
+    '<div class="modal-actions"><button class="cancel" id="wkCancel">Batal</button><button class="confirm" id="wkSave">Simpan</button></div>';
+  openModal(html, function(){
+    document.getElementById('wkCancel').onclick = closeModal;
+    document.getElementById('wkSave').onclick = function(){
+      var entry = {
+        id: uid(),
+        type: document.getElementById('wkType').value,
+        duration: Number(document.getElementById('wkDur').value)||0,
+        note: document.getElementById('wkNote').value.trim(),
+        time: pad(new Date().getHours())+':'+pad(new Date().getMinutes())
+      };
+      var log = Store.getLog(dateKey(currentDate));
+      log.workouts.push(entry);
+      Store.save();
+      closeModal();
+      showToast('Latihan dicatat');
+      render();
+    };
+  });
+}
+
+/* ===================== RENDER: TODAY ===================== */
+function renderToday(){
+  var key = dateKey(currentDate);
+  var log = Store.getLog(key);
+  var totals = computeTotals(log.foods);
+  var p = Store.state.profile;
+  var nextDisabled = !isFuture(addDays(currentDate,1)) ? '' : 'disabled';
+  // actually disable the "next" button when currentDate is already today
+  var todayKey = dateKey(new Date());
+  var isToday = key===todayKey;
+
+  var html = '';
+  html += '<div class="date-nav">'+
+    '<button id="navPrev">&#8249;</button>'+
+    '<div class="dn-label"><div class="dn-day">'+esc(fmtLong(currentDate))+'</div><div class="dn-sub">'+(isToday?'HARI INI':key)+'</div></div>'+
+    '<button id="navNext" '+(isToday?'disabled':'')+'>&#8250;</button>'+
+  '</div>';
+
+  // stamp card
+  var kcalPct = clamp(totals.kcal/(p.targetKcal||1)*100, 0, 999);
+  var over = totals.kcal > p.targetKcal;
+  html += '<div class="sheet stamp">'+
+    '<div class="label">Total Hari Ini</div>'+
+    '<div class="figure"><span class="num">'+Math.round(totals.kcal)+'</span><span class="of">/ '+p.targetKcal+' kkal</span></div>'+
+    '<div class="rule"></div>'+
+    macroBar('Protein', totals.protein, p.targetProtein, 'g', 'var(--green)')+
+    macroBar('Karbo', totals.carb, p.targetCarb, 'g', 'var(--mustard)')+
+    macroBar('Lemak', totals.fat, p.targetFat, 'g', 'var(--blue)')+
+  '</div>';
+
+  // meals
+  Store.state.templates.forEach(function(meal){
+    var loggedForMeal = log.foods.filter(function(f){ return f.meal===meal.id; });
+    var allLoggedNames = loggedForMeal.map(function(f){return f.name;});
+    var allTemplateAdded = meal.items.every(function(it){ return allLoggedNames.indexOf(it.name)!==-1; });
+    html += '<div class="sheet">';
+    html += '<div class="meal-head"><div class="mh-left"><span class="mh-name">'+esc(meal.name)+'</span></div><span class="mh-time">'+esc(meal.time)+'</span></div>';
+    meal.items.forEach(function(it,idx){
+      html += '<div class="item-row">'+
+        '<div class="it-name">'+esc(it.name)+'</div>'+
+        '<div class="it-macro">'+it.kcal+'k &middot; P'+it.protein+'</div>'+
+        '<button class="add-btn" data-add-tmpl="'+meal.id+'|'+idx+'">+</button>'+
+      '</div>';
+    });
+    html += '<button class="ghost-btn" data-bulk="'+meal.id+'" '+(allTemplateAdded?'disabled':'')+'>'+(allTemplateAdded?'Semua item rencana sudah dicatat':'+ Catat semua sesuai rencana')+'</button>';
+    if(loggedForMeal.length){
+      html += '<div class="rule thin"></div>';
+      loggedForMeal.forEach(function(f){
+        html += '<div class="logged-row">'+
+          '<div class="lg-name">'+esc(f.name)+' <span style="color:#9b9888;font-weight:400;">&middot; '+esc(f.time)+'</span></div>'+
+          '<div class="lg-macro">'+Math.round(f.kcal)+'k</div>'+
+          '<button class="rm-btn" data-rm-food="'+f.id+'">&times;</button>'+
+        '</div>';
+      });
+    }
+    html += '<button class="ghost-btn" data-custom="'+meal.id+'">+ Tambah makanan lain</button>';
+    html += '</div>';
+  });
+
+  // workouts
+  var weekStats = computeWorkoutStats(7);
+  html += '<div class="sheet">'+
+    '<h2>Latihan <small>'+weekStats.strength+'/'+p.weeklyTarget.strength+' beban &middot; '+weekStats.cardio+'/'+p.weeklyTarget.cardio+' kardio (7 hari)</small></h2>'+
+    '<div class="pill-row">'+
+      '<button class="pill-btn" data-wk="Latihan Beban">+ Beban</button>'+
+      '<button class="pill-btn" data-wk="Kardio">+ Kardio</button>'+
+      '<button class="pill-btn secondary" data-wk="Lainnya">+ Lainnya</button>'+
+    '</div>';
+  if(log.workouts.length){
+    html += '<div class="rule thin"></div>';
+    log.workouts.forEach(function(w){
+      html += '<div class="logged-row">'+
+        '<div class="lg-name">'+esc(w.type)+(w.note?' &middot; '+esc(w.note):'')+'</div>'+
+        '<div class="lg-macro">'+(w.duration?w.duration+'\u2032':'')+'</div>'+
+        '<button class="rm-btn" data-rm-wk="'+w.id+'">&times;</button>'+
+      '</div>';
+    });
+  }
+  html += '</div>';
+
+  // habits
+  html += '<div class="sheet"><h2>Kebiasaan Harian</h2>';
+  HABIT_DEFS.forEach(function(h){
+    var on = !!log.habits[h.id];
+    var hint = '';
+    if(h.id==='protein') hint = Math.round(totals.protein)+'/'+p.targetProtein+'g';
+    if(h.id==='exercise') hint = log.workouts.length ? log.workouts.length+'x tercatat' : 'belum ada';
+    html += '<div class="habit-row" data-habit="'+h.id+'">'+
+      '<div class="check '+(on?'on':'')+'">'+(on?'&#10003;':'')+'</div>'+
+      '<div class="h-label">'+esc(h.label)+'</div>'+
+      (hint?'<div class="h-hint">'+esc(hint)+'</div>':'')+
+    '</div>';
+  });
+  html += '</div>';
+
+  // weight
+  html += '<div class="sheet"><h2>Berat Badan</h2>'+
+    '<div class="weight-input-row">'+
+      '<input type="number" inputmode="decimal" id="weightInput" placeholder="cth. 85.2" value="'+(log.weight!=null?log.weight:'')+'">'+
+      '<span class="chip">kg</span>'+
+    '</div>'+
+  '</div>';
+
+  document.getElementById('view').innerHTML = html;
+  document.getElementById('topTitle').textContent = isToday ? 'Hari Ini' : fmtShort(currentDate);
+  document.getElementById('topSub').textContent = 'Body Recomposition Log';
+  bindTodayEvents();
+}
+
+function macroBar(label, val, target, unit, color){
+  var pct = clamp((val/(target||1))*100, 0, 100);
+  return '<div class="bar-row">'+
+    '<div class="bar-label"><span>'+label+'</span><b>'+r1(val)+' / '+target+unit+'</b></div>'+
+    '<div class="bar-track"><div class="bar-fill" style="width:'+pct+'%; background:'+color+';"></div></div>'+
+  '</div>';
+}
+
+function computeWorkoutStats(days){
+  var res = {strength:0, cardio:0, other:0};
+  for(var i=0;i<days;i++){
+    var k = dateKey(addDays(new Date(), -i));
+    var log = Store.state.logs[k];
+    if(!log) continue;
+    (log.workouts||[]).forEach(function(w){
+      if(w.type==='Latihan Beban') res.strength++;
+      else if(w.type==='Kardio') res.cardio++;
+      else res.other++;
+    });
+  }
+  return res;
+}
+
+function bindTodayEvents(){
+  var prevBtn = document.getElementById('navPrev');
+  var nextBtn = document.getElementById('navNext');
+  if(prevBtn) prevBtn.onclick = function(){ currentDate = addDays(currentDate,-1); render(); };
+  if(nextBtn) nextBtn.onclick = function(){ if(!nextBtn.disabled){ currentDate = addDays(currentDate,1); render(); } };
+
+  document.querySelectorAll('[data-add-tmpl]').forEach(function(btn){
+    btn.onclick = function(){
+      var parts = btn.getAttribute('data-add-tmpl').split('|');
+      var meal = Store.state.templates.filter(function(m){return m.id===parts[0];})[0];
+      var item = meal.items[parseInt(parts[1])];
+      var log = Store.getLog(dateKey(currentDate));
+      log.foods.push({id:uid(), meal:meal.id, name:item.name, kcal:item.kcal, protein:item.protein, carb:item.carb, fat:item.fat, time:pad(new Date().getHours())+':'+pad(new Date().getMinutes())});
+      Store.save();
+      render();
+    };
+  });
+  document.querySelectorAll('[data-bulk]').forEach(function(btn){
+    btn.onclick = function(){
+      if(btn.disabled) return;
+      var mealId = btn.getAttribute('data-bulk');
+      var meal = Store.state.templates.filter(function(m){return m.id===mealId;})[0];
+      var log = Store.getLog(dateKey(currentDate));
+      var existingNames = log.foods.filter(function(f){return f.meal===mealId;}).map(function(f){return f.name;});
+      meal.items.forEach(function(item){
+        if(existingNames.indexOf(item.name)===-1){
+          log.foods.push({id:uid(), meal:meal.id, name:item.name, kcal:item.kcal, protein:item.protein, carb:item.carb, fat:item.fat, time:pad(new Date().getHours())+':'+pad(new Date().getMinutes())});
+        }
+      });
+      Store.save();
+      showToast('Rencana '+meal.name+' dicatat');
+      render();
+    };
+  });
+  document.querySelectorAll('[data-custom]').forEach(function(btn){
+    btn.onclick = function(){
+      var mealId = btn.getAttribute('data-custom');
+      var meal = Store.state.templates.filter(function(m){return m.id===mealId;})[0];
+      openCustomFoodModal(mealId, meal.name);
+    };
+  });
+  document.querySelectorAll('[data-rm-food]').forEach(function(btn){
+    btn.onclick = function(){
+      var id = btn.getAttribute('data-rm-food');
+      var log = Store.getLog(dateKey(currentDate));
+      log.foods = log.foods.filter(function(f){return f.id!==id;});
+      Store.save();
+      render();
+    };
+  });
+  document.querySelectorAll('[data-wk]').forEach(function(btn){
+    btn.onclick = function(){ openWorkoutModal(btn.getAttribute('data-wk')); };
+  });
+  document.querySelectorAll('[data-rm-wk]').forEach(function(btn){
+    btn.onclick = function(){
+      var id = btn.getAttribute('data-rm-wk');
+      var log = Store.getLog(dateKey(currentDate));
+      log.workouts = log.workouts.filter(function(w){return w.id!==id;});
+      Store.save();
+      render();
+    };
+  });
+  document.querySelectorAll('[data-habit]').forEach(function(row){
+    row.onclick = function(){
+      var id = row.getAttribute('data-habit');
+      var log = Store.getLog(dateKey(currentDate));
+      log.habits[id] = !log.habits[id];
+      Store.save();
+      render();
+    };
+  });
+  var wInput = document.getElementById('weightInput');
+  if(wInput){
+    wInput.onchange = function(){
+      var log = Store.getLog(dateKey(currentDate));
+      var v = parseFloat(wInput.value);
+      log.weight = isNaN(v) ? null : v;
+      Store.save();
+      showToast('Berat badan tersimpan');
+    };
+  }
+}
+
+/* ===================== RENDER: HISTORY ===================== */
+function renderHistory(){
+  var keys = Object.keys(Store.state.logs).filter(function(k){
+    var l = Store.state.logs[k];
+    return (l.foods&&l.foods.length) || (l.workouts&&l.workouts.length) || l.weight!=null || Object.keys(l.habits||{}).length;
+  }).sort().reverse();
+
+  var html = '<div class="sheet" style="padding-top:18px;"><h2>Riwayat Tercatat <small>'+keys.length+' hari</small></h2>';
+  if(!keys.length){
+    html += '<div class="empty-state">Belum ada riwayat.<br>Mulai catat aktivitas hari ini di tab Hari Ini.</div>';
+  } else {
+    var p = Store.state.profile;
+    keys.forEach(function(k){
+      var log = Store.state.logs[k];
+      var totals = computeTotals(log.foods);
+      var habitCount = HABIT_DEFS.filter(function(h){return log.habits[h.id];}).length;
+      var d = parseKey(k);
+      var expanded = !!historyExpanded[k];
+      html += '<div class="hist-row" data-hist="'+k+'">'+
+        '<div class="hist-top"><span class="hist-date">'+esc(DAY_NAMES[d.getDay()])+', '+esc(fmtShort(d))+'</span><span class="hist-date" style="color:#6b6858;">'+(expanded?'\u2212':'\u002b')+'</span></div>'+
+        '<div class="hist-stats">'+
+          '<span class="hist-stat"><b>'+Math.round(totals.kcal)+'</b>/'+p.targetKcal+' kkal</span>'+
+          '<span class="hist-stat"><b>'+Math.round(totals.protein)+'</b>/'+p.targetProtein+'g prot</span>'+
+          '<span class="hist-stat"><b>'+log.workouts.length+'</b> latihan</span>'+
+          '<span class="hist-stat"><b>'+habitCount+'</b>/5 kebiasaan</span>'+
+          (log.weight!=null?'<span class="hist-stat"><b>'+log.weight+'</b> kg</span>':'')+
+        '</div>';
+      if(expanded){
+        html += '<div class="hist-detail">';
+        if(log.foods.length){
+          log.foods.forEach(function(f){
+            html += '<div class="hd-line"><span>'+esc(f.name)+'</span><span>'+Math.round(f.kcal)+'k / P'+r1(f.protein)+'</span></div>';
+          });
+        } else {
+          html += '<div class="hd-line"><span style="color:#9b9888;">Tidak ada makanan dicatat</span></div>';
+        }
+        if(log.workouts.length){
+          log.workouts.forEach(function(w){
+            html += '<div class="hd-line"><span>'+esc(w.type)+(w.note?' \u2014 '+esc(w.note):'')+'</span><span>'+(w.duration?w.duration+' menit':'')+'</span></div>';
+          });
+        }
+        html += '<div class="hd-line"><span style="color:#9b9888;">Kebiasaan</span><span>'+HABIT_DEFS.filter(function(h){return log.habits[h.id];}).map(function(h){return h.label;}).join(', ')+(habitCount===0?'\u2014':'')+'</span></div>';
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+  }
+  html += '</div>';
+  document.getElementById('view').innerHTML = html;
+  document.getElementById('topTitle').textContent = 'Riwayat';
+  document.getElementById('topSub').textContent = 'Semua catatan harian';
+
+  document.querySelectorAll('[data-hist]').forEach(function(row){
+    row.onclick = function(){
+      var k = row.getAttribute('data-hist');
+      historyExpanded[k] = !historyExpanded[k];
+      renderHistory();
+    };
+  });
+}
+
+/* ===================== RENDER: REPORT ===================== */
+function getRangeKeys(n){
+  var arr = [];
+  for(var i=n-1;i>=0;i--){ arr.push(dateKey(addDays(new Date(), -i))); }
+  return arr;
+}
+
+function renderReport(){
+  var keys = getRangeKeys(reportRange);
+  var p = Store.state.profile;
+  var daysWithFood = 0, sumKcal=0, sumProtein=0, sumCarb=0, sumFat=0;
+  var totalWorkouts={strength:0,cardio:0,other:0};
+  var habitTotals = {}; HABIT_DEFS.forEach(function(h){habitTotals[h.id]=0;});
+  var habitDaysRecorded = 0;
+  var weightPoints = [];
+  var dailyKcal = [];
+
+  keys.forEach(function(k){
+    var log = Store.state.logs[k];
+    var t = log ? computeTotals(log.foods) : {kcal:0,protein:0,carb:0,fat:0};
+    dailyKcal.push({key:k, value:t.kcal});
+    if(log && log.foods && log.foods.length){
+      daysWithFood++; sumKcal+=t.kcal; sumProtein+=t.protein; sumCarb+=t.carb; sumFat+=t.fat;
+    }
+    if(log && log.workouts){
+      log.workouts.forEach(function(w){
+        if(w.type==='Latihan Beban') totalWorkouts.strength++;
+        else if(w.type==='Kardio') totalWorkouts.cardio++;
+        else totalWorkouts.other++;
+      });
+    }
+    if(log && log.habits && Object.keys(log.habits).length){
+      habitDaysRecorded++;
+      HABIT_DEFS.forEach(function(h){ if(log.habits[h.id]) habitTotals[h.id]++; });
+    }
+    if(log && log.weight!=null){ weightPoints.push({key:k, value:log.weight}); }
+  });
+
+  var avgKcal = daysWithFood? sumKcal/daysWithFood : 0;
+  var avgProtein = daysWithFood? sumProtein/daysWithFood : 0;
+  var avgCarb = daysWithFood? sumCarb/daysWithFood : 0;
+  var avgFat = daysWithFood? sumFat/daysWithFood : 0;
+  var workoutTargetTotal = Math.round((p.weeklyTarget.strength + p.weeklyTarget.cardio) * (reportRange/7));
+  var workoutDone = totalWorkouts.strength + totalWorkouts.cardio + totalWorkouts.other;
+  var habitPctTotal = habitDaysRecorded ? Math.round( (HABIT_DEFS.reduce(function(s,h){return s+habitTotals[h.id];},0)) / (habitDaysRecorded*5) * 100 ) : null;
+  var weightChange = null;
+  if(weightPoints.length>=2){
+    weightChange = r1(weightPoints[weightPoints.length-1].value - weightPoints[0].value);
+  }
+
+  var html = '<div class="seg">'+
+    '<button data-range="7" class="'+(reportRange===7?'active':'')+'">7 Hari</button>'+
+    '<button data-range="30" class="'+(reportRange===30?'active':'')+'">30 Hari</button>'+
+  '</div>';
+
+  html += '<div class="sheet"><h2>Ringkasan <small>'+daysWithFood+' dari '+reportRange+' hari tercatat</small></h2>'+
+    '<div class="stat-grid">'+
+      statCard('Rata² Kalori', daysWithFood?Math.round(avgKcal):'\u2014', '/ '+p.targetKcal+' kkal')+
+      statCard('Rata² Protein', daysWithFood?Math.round(avgProtein):'\u2014', '/ '+p.targetProtein+' g')+
+      statCard('Latihan', workoutDone, '/ '+workoutTargetTotal+' target')+
+      statCard('Konsistensi', habitPctTotal!=null?habitPctTotal+'%':'\u2014', 'kebiasaan tercatat')+
+    '</div>'+
+    '<div class="stat-grid">'+
+      statCard('Rata² Karbo', daysWithFood?Math.round(avgCarb):'\u2014', '/ '+p.targetCarb+' g')+
+      statCard('Rata² Lemak', daysWithFood?Math.round(avgFat):'\u2014', '/ '+p.targetFat+' g')+
+    '</div>'+
+    (weightChange!=null ? '<div class="rule thin"></div><div class="bar-label" style="font-family:var(--mono);"><span>Perubahan berat ('+keys.length+' hari)</span><b style="color:'+(weightChange<0?'var(--green)':(weightChange>0?'var(--red)':'inherit'))+';">'+(weightChange>0?'+':'')+weightChange+' kg</b></div>' : '')+
+  '</div>';
+
+  html += '<div class="sheet"><h2>Asupan Kalori Harian</h2><div class="chart-wrap">'+barChartSvg(dailyKcal, p.targetKcal)+'</div></div>';
+
+  if(weightPoints.length>=2){
+    html += '<div class="sheet"><h2>Tren Berat Badan</h2><div class="chart-wrap">'+lineChartSvg(weightPoints)+'</div></div>';
+  }
+
+  html += '<div class="sheet"><h2>Yang Perlu Diperbaiki</h2>'+ buildInsights({
+    daysWithFood:daysWithFood, avgKcal:avgKcal, avgProtein:avgProtein, p:p,
+    totalWorkouts:totalWorkouts, workoutTargetTotal:workoutTargetTotal, reportRange:reportRange,
+    habitTotals:habitTotals, habitDaysRecorded:habitDaysRecorded, weightPoints:weightPoints
+  }) + '</div>';
+
+  document.getElementById('view').innerHTML = html;
+  document.getElementById('topTitle').textContent = 'Laporan';
+  document.getElementById('topSub').textContent = 'Progres '+reportRange+' hari terakhir';
+
+  document.querySelectorAll('[data-range]').forEach(function(btn){
+    btn.onclick = function(){ reportRange = parseInt(btn.getAttribute('data-range')); renderReport(); };
+  });
+}
+
+function statCard(label, val, sub){
+  return '<div class="stat-card"><div class="sc-label">'+label+'</div><div class="sc-val">'+val+' <span>'+sub+'</span></div></div>';
+}
+
+function barChartSvg(data, target){
+  var w = Math.max(320, data.length*(data.length>14?14:28));
+  var h = 130, padBottom=18, padTop=10;
+  var max = Math.max(target*1.15, 1);
+  data.forEach(function(d){ if(d.value>max) max=d.value*1.05; });
+  var bw = (w/data.length)*0.6;
+  var gap = (w/data.length);
+  var svg = '<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" xmlns="http://www.w3.org/2000/svg">';
+  var targetY = h-padBottom-((target/max)*(h-padBottom-padTop));
+  svg += '<line x1="0" y1="'+targetY+'" x2="'+w+'" y2="'+targetY+'" stroke="#15140F" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>';
+  data.forEach(function(d,i){
+    var bh = (d.value/max)*(h-padBottom-padTop);
+    var x = i*gap + (gap-bw)/2;
+    var y = h-padBottom-bh;
+    var color = d.value>target ? '#E14B33' : '#4C7A52';
+    if(d.value===0){ color = '#cfccbe'; bh = 2; y = h-padBottom-2; }
+    svg += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="2" fill="'+color+'"></rect>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function lineChartSvg(points){
+  var w = Math.max(320, points.length*40), h=130, pad=20;
+  var vals = points.map(function(p){return p.value;});
+  var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  if(min===max){ min -= 1; max += 1; }
+  var stepX = (w-pad*2)/(points.length-1||1);
+  var svg = '<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" xmlns="http://www.w3.org/2000/svg">';
+  var pathPts = points.map(function(p,i){
+    var x = pad + i*stepX;
+    var y = h-pad - ((p.value-min)/(max-min))*(h-pad*2);
+    return [x,y];
+  });
+  var d = pathPts.map(function(pt,i){ return (i===0?'M':'L')+pt[0]+' '+pt[1]; }).join(' ');
+  svg += '<path d="'+d+'" fill="none" stroke="#E14B33" stroke-width="2.5"/>';
+  pathPts.forEach(function(pt){
+    svg += '<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="3.5" fill="#15140F"/>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function buildInsights(ctx){
+  var items = [];
+  if(ctx.daysWithFood===0){
+    items.push({c:'#6b6858', t:'Belum ada catatan makanan di periode ini. Mulai catat dari tab Hari Ini supaya laporan bisa menganalisis progresmu.'});
+  } else {
+    var proteinRatio = ctx.avgProtein/ctx.p.targetProtein;
+    if(proteinRatio < 0.9){
+      items.push({c:'#E14B33', t:'Rata-rata protein baru '+Math.round(ctx.avgProtein)+'g dari target '+ctx.p.targetProtein+'g. Tambahkan putih telur atau dada ayam di salah satu waktu makan untuk mengejar target.'});
+    } else {
+      items.push({c:'#4C7A52', t:'Asupan protein rata-rata sudah di angka '+Math.round(ctx.avgProtein)+'g, sejalan dengan target \u2014 pertahankan.'});
+    }
+    if(ctx.avgKcal < ctx.p.targetKcal*0.78){
+      items.push({c:'#C8911F', t:'Kalori rata-rata cukup jauh di bawah target ('+Math.round(ctx.avgKcal)+' vs '+ctx.p.targetKcal+'). Defisit besar oke untuk turun lemak, tapi kalau mulai lemas saat latihan atau tidur terganggu, naikkan porsi nasi/ubi.'});
+    }
+  }
+  var workoutRatio = ctx.workoutTargetTotal? (ctx.totalWorkouts.strength+ctx.totalWorkouts.cardio+ctx.totalWorkouts.other)/ctx.workoutTargetTotal : 0;
+  if(workoutRatio < 0.85){
+    var missing = [];
+    var expectStrength = Math.round(ctx.p.weeklyTarget.strength*(ctx.reportRange/7));
+    var expectCardio = Math.round(ctx.p.weeklyTarget.cardio*(ctx.reportRange/7));
+    if(ctx.totalWorkouts.strength < expectStrength) missing.push('latihan beban ('+ctx.totalWorkouts.strength+'/'+expectStrength+')');
+    if(ctx.totalWorkouts.cardio < expectCardio) missing.push('kardio ('+ctx.totalWorkouts.cardio+'/'+expectCardio+')');
+    if(missing.length){
+      items.push({c:'#E14B33', t:'Sesi latihan masih kurang dari target: '+missing.join(', ')+'. Coba jadwalkan ulang sesi yang terlewat minggu ini.'});
+    }
+  } else if(ctx.daysWithFood>0){
+    items.push({c:'#4C7A52', t:'Frekuensi latihan sudah sesuai atau melebihi target periode ini. Kerja bagus, jaga konsistensinya.'});
+  }
+  if(ctx.habitDaysRecorded>0){
+    var weakest=null, weakestRate=2;
+    HABIT_DEFS.forEach(function(h){
+      var rate = ctx.habitTotals[h.id]/ctx.habitDaysRecorded;
+      if(rate<weakestRate){ weakestRate=rate; weakest=h; }
+    });
+    if(weakest && weakestRate<0.6){
+      items.push({c:'#3E7390', t:'"'+weakest.label+'" baru tercapai '+ctx.habitTotals[weakest.id]+' dari '+ctx.habitDaysRecorded+' hari tercatat. Ini kebiasaan yang paling perlu diprioritaskan minggu depan.'});
+    }
+  }
+  if(ctx.weightPoints.length>=2){
+    var firstD = parseKey(ctx.weightPoints[0].key), lastD = parseKey(ctx.weightPoints[ctx.weightPoints.length-1].key);
+    var weeks = Math.max(((lastD-firstD)/(1000*60*60*24*7)), 0.3);
+    var change = ctx.weightPoints[ctx.weightPoints.length-1].value - ctx.weightPoints[0].value;
+    var ratePerWeek = change/weeks;
+    if(ratePerWeek < -1){
+      items.push({c:'#C8911F', t:'Penurunan berat cukup cepat (~'+r1(ratePerWeek)+' kg/minggu). Pastikan ini bukan kehilangan otot \u2014 jaga protein tetap tinggi dan latihan beban tetap jalan.'});
+    } else if(Math.abs(ratePerWeek) < 0.1 && weeks>=2){
+      items.push({c:'#C8911F', t:'Berat badan relatif stuck selama \u2265 2 minggu terakhir. Sesuai catatan rencana, coba kurangi sedikit karbo harian.'});
+    } else if(ratePerWeek <= -0.2 && ratePerWeek >= -0.8){
+      items.push({c:'#4C7A52', t:'Laju penurunan berat ~'+r1(ratePerWeek)+' kg/minggu \u2014 ini di rentang sehat untuk body recomposition. Pertahankan pola saat ini.'});
+    }
+  } else if(ctx.daysWithFood>0){
+    items.push({c:'#6b6858', t:'Catat berat badan secara rutin (tiap 1\u20132 minggu) di tab Hari Ini supaya tren progres bisa dianalisis di sini.'});
+  }
+  if(!items.length){
+    items.push({c:'#6b6858', t:'Belum cukup data untuk memberi saran. Terus catat aktivitas harianmu.'});
+  }
+  return items.map(function(it){
+    return '<div class="insight"><div class="ic" style="background:'+it.c+';"></div><p>'+it.t+'</p></div>';
+  }).join('');
+}
+
+/* ===================== RENDER: PROFILE ===================== */
+function renderProfile(){
+  var p = Store.state.profile;
+  var html = '<div class="sheet"><h2>Target Harian</h2>'+
+    '<div class="field-row">'+
+      '<div class="field"><label>Kalori (kkal)</label><input id="pfKcal" type="number" value="'+p.targetKcal+'"></div>'+
+      '<div class="field"><label>Protein (g)</label><input id="pfProtein" type="number" value="'+p.targetProtein+'"></div>'+
+    '</div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label>Karbo (g)</label><input id="pfCarb" type="number" value="'+p.targetCarb+'"></div>'+
+      '<div class="field"><label>Lemak (g)</label><input id="pfFat" type="number" value="'+p.targetFat+'"></div>'+
+    '</div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label>Tinggi (cm)</label><input id="pfHeight" type="number" value="'+p.height+'"></div>'+
+      '<div class="field"><label>Berat Awal (kg)</label><input id="pfStartW" type="number" value="'+p.startWeight+'"></div>'+
+    '</div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label>Target Beban / minggu</label><input id="pfStrength" type="number" value="'+p.weeklyTarget.strength+'"></div>'+
+      '<div class="field"><label>Target Kardio / minggu</label><input id="pfCardio" type="number" value="'+p.weeklyTarget.cardio+'"></div>'+
+    '</div>'+
+    '<button class="save-btn" id="pfSave">Simpan Target</button>'+
+  '</div>';
+
+  html += '<div class="sheet"><h2>Template Menu</h2>';
+  Store.state.templates.forEach(function(meal, mi){
+    html += '<div class="meal-head"><span class="mh-name">'+esc(meal.name)+'</span><span class="mh-time">'+esc(meal.time)+'</span></div>';
+    meal.items.forEach(function(it, ii){
+      html += '<div class="tmpl-item">'+
+        '<input class="tname" data-t="'+mi+'|'+ii+'|name" value="'+esc(it.name)+'">'+
+        '<input class="tnum" type="number" data-t="'+mi+'|'+ii+'|kcal" value="'+it.kcal+'" placeholder="kkal">'+
+        '<input class="tnum" type="number" data-t="'+mi+'|'+ii+'|protein" value="'+it.protein+'" placeholder="P">'+
+        '<button class="tmpl-del" data-tdel="'+mi+'|'+ii+'">&times;</button>'+
+      '</div>';
+    });
+    html += '<button class="ghost-btn" data-tadd="'+mi+'">+ Tambah item ke '+esc(meal.name)+'</button>';
+  });
+  html += '<button class="save-btn" id="tmplSave" style="margin-top:14px;">Simpan Template</button></div>';
+
+  html += '<div class="sheet"><h2>Cadangan Data</h2>'+
+    '<p style="font-size:12px; color:#6b6858; line-height:1.6; margin:0 0 6px;">Semua data tersimpan hanya di HP ini (local storage Safari). Unduh cadangan secara berkala supaya tidak hilang kalau cache browser terhapus.</p>'+
+    '<button class="ghost-btn" id="btnExport">Unduh Cadangan (.json)</button>'+
+    '<button class="ghost-btn" id="btnImport">Pulihkan dari File</button>'+
+    '<button class="danger-btn" id="btnReset">Hapus Semua Data</button>'+
+  '</div>';
+
+  html += '<div class="small-link">Angka kalori &amp; makro adalah estimasi nutrisi olahraga, bukan nasihat medis. Konsultasikan ke dokter/ahli gizi untuk kondisi kesehatan tertentu.</div>';
+
+  document.getElementById('view').innerHTML = html;
+  document.getElementById('topTitle').textContent = 'Profil';
+  document.getElementById('topSub').textContent = 'Target & pengaturan';
+  bindProfileEvents();
+}
+
+function bindProfileEvents(){
+  document.getElementById('pfSave').onclick = function(){
+    var p = Store.state.profile;
+    p.targetKcal = Number(document.getElementById('pfKcal').value)||p.targetKcal;
+    p.targetProtein = Number(document.getElementById('pfProtein').value)||p.targetProtein;
+    p.targetCarb = Number(document.getElementById('pfCarb').value)||p.targetCarb;
+    p.targetFat = Number(document.getElementById('pfFat').value)||p.targetFat;
+    p.height = Number(document.getElementById('pfHeight').value)||p.height;
+    p.startWeight = Number(document.getElementById('pfStartW').value)||p.startWeight;
+    p.weeklyTarget.strength = Number(document.getElementById('pfStrength').value)||0;
+    p.weeklyTarget.cardio = Number(document.getElementById('pfCardio').value)||0;
+    Store.save();
+    showToast('Target tersimpan');
+  };
+  document.querySelectorAll('[data-t]').forEach(function(inp){
+    inp.onchange = function(){
+      var parts = inp.getAttribute('data-t').split('|');
+      var mi=parseInt(parts[0]), ii=parseInt(parts[1]), field=parts[2];
+      var item = Store.state.templates[mi].items[ii];
+      item[field] = (field==='name') ? inp.value : (Number(inp.value)||0);
+    };
+  });
+  document.querySelectorAll('[data-tdel]').forEach(function(btn){
+    btn.onclick = function(){
+      var parts = btn.getAttribute('data-tdel').split('|');
+      var mi=parseInt(parts[0]), ii=parseInt(parts[1]);
+      Store.state.templates[mi].items.splice(ii,1);
+      Store.save();
+      renderProfile();
+    };
+  });
+  document.querySelectorAll('[data-tadd]').forEach(function(btn){
+    btn.onclick = function(){
+      var mi = parseInt(btn.getAttribute('data-tadd'));
+      Store.state.templates[mi].items.push({name:'Item baru', kcal:0, protein:0, carb:0, fat:0});
+      Store.save();
+      renderProfile();
+    };
+  });
+  document.getElementById('tmplSave').onclick = function(){
+    Store.save();
+    showToast('Template tersimpan');
+    renderProfile();
+  };
+  document.getElementById('btnExport').onclick = function(){
+    var blob = new Blob([JSON.stringify(Store.state,null,2)], {type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'log-recomp-backup-'+dateKey(new Date())+'.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  };
+  document.getElementById('btnImport').onclick = function(){
+    document.getElementById('restoreFile').click();
+  };
+  document.getElementById('btnReset').onclick = function(){
+    if(confirm('Hapus semua data tracking? Tindakan ini tidak bisa dibatalkan. Sebaiknya unduh cadangan dulu.')){
+      Store.state = {profile:defaultProfile(), templates:defaultTemplates(), logs:{}};
+      Store.save();
+      showToast('Semua data dihapus');
+      currentDate = new Date();
+      render();
+    }
+  };
+}
+
+document.getElementById('restoreFile').addEventListener('change', function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var parsed = JSON.parse(reader.result);
+      if(!parsed.profile || !parsed.templates || !parsed.logs) throw new Error('format tidak valid');
+      Store.state = parsed;
+      Store.save();
+      showToast('Data berhasil dipulihkan');
+      renderProfile();
+    }catch(err){
+      showToast('File tidak valid');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+/* ===================== MAIN RENDER / NAV ===================== */
+function render(){
+  document.querySelectorAll('.tabbar button').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-tab')===currentTab);
+  });
+  if(currentTab==='today') renderToday();
+  else if(currentTab==='history') renderHistory();
+  else if(currentTab==='report') renderReport();
+  else if(currentTab==='profile') renderProfile();
+  document.getElementById('view').scrollTop=0;
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('.tabbar button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    currentTab = btn.getAttribute('data-tab');
+    render();
+  });
+});
+
+/* ===================== INIT ===================== */
+Store.load();
+render();
+
+})();
+</script>
+</body>
+</html>
